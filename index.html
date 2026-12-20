@@ -59,6 +59,13 @@ button:hover,.btn:hover{border-color:var(--teal)}button:disabled{opacity:.5;curs
 .primary{background:var(--gold);border-color:var(--gold);color:var(--goldink);font-weight:600}
 .primary:hover{border-color:var(--goldink)}
 .pv{font-size:13px;color:var(--muted);margin:0}
+.help{font-size:13px;line-height:1.45;color:var(--muted);margin:0}
+.sec>.help{margin:-4px 0 12px}
+.req{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.6;vertical-align:1px;background:light-dark(#fbe7a1,#3d3412);color:light-dark(#4d3d00,#f5da5a)}
+.steps{margin:0;padding:12px 14px 12px 34px;border:1px solid var(--line);border-radius:10px;background:light-dark(#f3f8f7,#0e3532);font-size:14px;line-height:1.45;display:grid;gap:5px}
+.steps-h{font-family:"PosterSpartan",system-ui,sans-serif;font-weight:700;font-size:16px;color:var(--teal);margin:0 0 -16px}
+.need{font-size:13px;margin:0;color:var(--danger)}.need.ok{color:var(--teal)}
+.missing{border-color:var(--danger)!important;box-shadow:0 0 0 1px var(--danger)}
 </style>
 <main class="wrap">
 <div class="grid">
@@ -74,8 +81,16 @@ button:hover,.btn:hover{border-color:var(--teal)}button:disabled{opacity:.5;curs
   </section>
 
   <form class="card" id="form" autocomplete="off">
+    <p class="steps-h">Cara guna</p>
+    <ol class="steps">
+      <li><b>Gambar</b>: pilih gambar majlis, kemudian laraskan kedudukan dan zoom.</li>
+      <li><b>Tarikh</b> dan <b>Teks poster</b>: isi Tajuk dan Kapsyen poster. Teks ini dicetak pada poster.</li>
+      <li>Tekan <b>Muat turun JPG</b> atau <b>PNG</b> di bawah pratonton.</li>
+      <li><b>Kapsyen Facebook</b>: tulis kapsyen hantaran, tekan <b>Salin kapsyen Facebook</b>, kemudian tampal di Facebook.</li>
+    </ol>
     <div class="sec">
       <h2>Gambar</h2>
+      <p class="help">Gambar utama poster (JPG, PNG atau WebP). Selepas dipilih, seret gambar dalam pratonton untuk ubah kedudukan dan guna Zoom untuk membesarkannya.</p>
       <div class="row">
         <span class="btn primary">Pilih gambar<input type="file" id="file" accept="image/jpeg,image/png,image/webp" aria-label="Pilih gambar"></span>
         <button type="button" id="center" disabled>Tengahkan</button>
@@ -90,6 +105,7 @@ button:hover,.btn:hover{border-color:var(--teal)}button:disabled{opacity:.5;curs
 
     <div class="sec">
       <h2>Tarikh</h2>
+      <p class="help">Tarikh majlis dipaparkan di jalur hijau poster. Tandakan <b>Tanpa tarikh pada poster</b> jika tarikh tidak perlu.</p>
       <div class="f">
         <label for="date">Tarikh majlis</label>
         <input type="date" id="date">
@@ -99,28 +115,36 @@ button:hover,.btn:hover{border-color:var(--teal)}button:disabled{opacity:.5;curs
 
     <div class="sec">
       <h2>Teks poster</h2>
+      <p class="help">Teks yang dicetak pada poster. Isi kedua-duanya sebelum muat turun.</p>
       <div class="f">
-        <label for="title">Tajuk</label>
-        <textarea id="title" rows="3" placeholder="Contoh: JKR SARAWAK AGENSI KERAJAAN SARAWAK PERTAMA MILIKI KENDERAAN PHEV"></textarea>
+        <label for="title">Tajuk <span class="req">Perlu diisi</span></label>
+        <p class="help" id="th">Tajuk besar di poster: nama majlis atau berita utama, ringkas dan jelas.</p>
+        <textarea aria-describedby="th tc" id="title" rows="3" placeholder="Contoh: JKR SARAWAK AGENSI KERAJAAN SARAWAK PERTAMA MILIKI KENDERAAN PHEV"></textarea>
         <span class="count" id="tc">Tekan Enter untuk baris baharu. Tajuk ditukar ke huruf besar.</span>
       </div>
       <div class="f">
-        <label for="caption">Kapsyen poster</label>
-        <textarea id="caption" rows="4" placeholder="Satu atau dua baris ringkas. Untuk ucapan, tambah nama dan jawatan di baris bawah."></textarea>
+        <label for="caption">Kapsyen poster <span class="req">Perlu diisi</span></label>
+        <p class="help" id="ch">Ayat ringkas di bawah tajuk: apa, di mana dan siapa. Untuk ucapan, tulis nama dan jawatan di baris bawah.</p>
+        <textarea aria-describedby="ch cc" id="caption" rows="4" placeholder="Satu atau dua baris ringkas. Untuk ucapan, tambah nama dan jawatan di baris bawah."></textarea>
         <span class="count" id="cc"></span>
       </div>
     </div>
 
     <div class="sec">
-      <h2>Kapsyen Facebook <span style="font-size:14px;color:var(--muted);font-family:system-ui,sans-serif;font-weight:400">(pilihan)</span></h2>
+      <h2>Kapsyen Facebook</h2>
+      <p class="help">Teks untuk hantaran Facebook bersama poster. Tidak dicetak pada poster.</p>
       <div class="f">
-        <label for="fbtext">Kapsyen</label>
-        <textarea id="fbtext" rows="6"></textarea>
+        <label for="fbtext">Kapsyen <span class="req">Perlu diisi</span></label>
+        <p class="help" id="fh">Ceritakan majlis dalam 2 hingga 4 ayat: apa, bila, di mana dan siapa yang hadir.</p>
+        <textarea id="fbtext" rows="6" aria-describedby="fh" placeholder="Contoh: Majlis ... telah diadakan di ... pada ... dan dirasmikan oleh ..."></textarea>
       </div>
       <div class="f">
         <label for="tags">Hashtag</label>
-        <input type="text" id="tags" value="#JKRSarawak #WeBuildForYou #JKRSarawakJustKeepRising">
+        <p class="help" id="hh">Ditambah di hujung kapsyen semasa disalin. Pisahkan setiap hashtag dengan jarak.</p>
+        <input type="text" id="tags" aria-describedby="hh" value="#JKRSarawak #WeBuildForYou #JKRSarawakJustKeepRising">
       </div>
+      <p class="help">Isi <b>Tajuk</b>, <b>Kapsyen poster</b> dan <b>Kapsyen Facebook</b> dahulu. Kemudian tekan <b>Salin kapsyen Facebook</b> dan tampal di Facebook.</p>
+      <p class="need" id="need" aria-live="polite"></p>
       <div class="row"><button type="button" id="copy">Salin kapsyen Facebook</button><span class="count" id="copyst" role="status"></span></div>
     </div>
 
@@ -249,15 +273,24 @@ function confirmNoPhoto(){if(warned)return true;warned=true;status('Belum ada ga
 $('jpg').addEventListener('click',()=>exportOne('jpg'));
 $('png').addEventListener('click',()=>exportOne('png'));
 
+// Tajuk, Kapsyen poster and Kapsyen Facebook must be filled before the Facebook caption is copied
+const NEED=[['title','Tajuk'],['caption','Kapsyen poster'],['fbtext','Kapsyen Facebook']];
+const missing=()=>NEED.filter(([id])=>!$(id).value.trim());
+function needUI(){const m=missing();NEED.forEach(([id])=>{if($(id).value.trim())$(id).classList.remove('missing')});
+  $('need').textContent=m.length?'Belum diisi: '+m.map(x=>x[1]).join(', ')+'.':'Semua sudah diisi. Sedia untuk disalin.';$('need').classList.toggle('ok',!m.length)}
+NEED.forEach(([id])=>$(id).addEventListener('input',()=>{needUI();$('copyst').textContent=''}));
+needUI();
 $('copy').addEventListener('click',async()=>{
+  const m=missing();
+  if(m.length){m.forEach(([id])=>$(id).classList.add('missing'));$(m[0][0]).focus();$('copyst').textContent='Belum boleh disalin.';return}
   const t=[$('fbtext').value.trim(),$('tags').value.trim()].filter(Boolean).join('\n\n');
-  if(!t){$('copyst').textContent='Tiada kapsyen untuk disalin.';return}
   try{await navigator.clipboard.writeText(t);$('copyst').textContent='Disalin.'}
   catch(e){const ta=$('fbtext');ta.focus();ta.select();$('copyst').textContent='Salin manual: teks kapsyen telah dipilih.'}
 });
 $('reset').addEventListener('click',()=>{
   ['title','caption','fbtext'].forEach(id=>$(id).value='');$('nodate').checked=false;$('date').disabled=false;setToday();
   img=null;imgName='';st.zoom=1;st.fx=.5;st.fy=.5;warned=false;$('fb').textContent='';status('');photoUI();draw();
+  NEED.forEach(([id])=>$(id).classList.remove('missing'));$('copyst').textContent='';needUI();
 });
 $('form').addEventListener('submit',e=>e.preventDefault());
 
